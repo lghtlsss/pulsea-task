@@ -138,3 +138,14 @@ def get_visits(client_id: int, db: Session):
     visits = db.execute(select(Visit).where(Visit.client_id == client_id).order_by(Visit.visited_at)).scalars().all()
 
     return visits
+
+
+def get_clients_by_phone(phone, db: Session):
+    client = db.execute(select(Client).where(Client.phone == phone)).scalar_one_or_none()
+
+    if client is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Клиент не найден")
+
+    return client
+
+

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.schemas import SPlanResponse, SClientCreate, SClientResponse, SClientMembershipResponse, SMembershipCreate, \
     SVisitResponse
 # TODO: Оптимизировать
-import crud
+from app import crud
 
 app = FastAPI()
 
@@ -37,3 +37,8 @@ def record_visit(id: int, db: Session = Depends(get_db)):
 @app.get("/clients/{id}/visits", response_model=list[SVisitResponse])
 def get_visits(id: int, db: Session = Depends(get_db)):
     return crud.get_visits(id, db)
+
+
+@app.get("/clients", response_model=SClientResponse)
+def get_clients_by_phone(phone: str | None = None, db: Session = Depends(get_db)):
+    return crud.get_clients_by_phone(phone, db)
