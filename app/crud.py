@@ -132,3 +132,9 @@ def record_visit(client_id, db: Session):
     return membership.remaining_visits
 
 
+def get_visits(client_id: int, db: Session):
+    check_client_existence(client_id, db)
+
+    visits = db.execute(select(Visit).where(Visit.client_id == client_id).order_by(Visit.visited_at)).scalars().all()
+
+    return visits

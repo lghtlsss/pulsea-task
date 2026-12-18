@@ -1,7 +1,8 @@
 from fastapi import FastAPI, HTTPException, Depends, status
 from app.database import get_db
 from sqlalchemy.orm import Session
-from app.schemas import SPlanResponse, SClientCreate, SClientResponse, SClientMembershipResponse, SMembershipCreate
+from app.schemas import SPlanResponse, SClientCreate, SClientResponse, SClientMembershipResponse, SMembershipCreate, \
+    SVisitResponse
 # TODO: Оптимизировать
 import crud
 
@@ -31,3 +32,8 @@ def create_membership(id: int, data: SMembershipCreate, db: Session = Depends(ge
 @app.post("/clients/{id}/visits", status_code=status.HTTP_201_CREATED)
 def record_visit(id: int, db: Session = Depends(get_db)):
     return crud.record_visit(id, db)
+
+
+@app.get("/clients/{id}/visits", response_model=list[SVisitResponse])
+def get_visits(id: int, db: Session = Depends(get_db)):
+    return crud.get_visits(id, db)
