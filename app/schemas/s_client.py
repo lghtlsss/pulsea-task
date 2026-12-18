@@ -1,7 +1,8 @@
 import re
-from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.schemas.s_membership import SMembershipResponse
 
 
 class SClientCreate(BaseModel):
@@ -25,31 +26,6 @@ class SClientCreate(BaseModel):
         return value
 
 
-class SPlanResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    name: str
-    visits: int | None
-    duration_days: int
-    price: int
-
-
-class SMembershipCreate(BaseModel):
-    plan_id: int = Field(gt=0)
-
-
-class SMembershipResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    client_id: int
-    plan_id: int
-    start_date: date
-    end_date: date
-    remaining_visits: int | None
-
-
 class SClientResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -58,18 +34,5 @@ class SClientResponse(BaseModel):
     phone: str
 
 
-class SClientDetailResponse(SClientResponse):
+class SClientMembershipResponse(SClientResponse):
     active_membership: SMembershipResponse | None
-
-
-class SVisitResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    client_id: int
-    membership_id: int
-    visited_at: datetime
-
-
-class SVisitCreateResponse(SVisitResponse):
-    remaining_visits: int | None
