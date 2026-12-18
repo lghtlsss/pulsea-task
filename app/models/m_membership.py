@@ -1,6 +1,6 @@
 from datetime import date
 
-from sqlalchemy import Date, ForeignKey, Integer
+from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -8,6 +8,12 @@ from app.database import Base
 
 class Membership(Base):
     __tablename__ = "memberships"
+    __table_args__ = (
+        CheckConstraint(
+            "remaining_visits IS NULL OR remaining_visits >= 0",
+            name="ck_memberships_remaining_visits_nonnegative",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     client_id: Mapped[int] = mapped_column(ForeignKey("clients.id"), nullable=False)

@@ -12,5 +12,5 @@ class SVisitResponse(BaseModel):
     visited_at: datetime
 
 
-class SVisitCreateResponse(SVisitResponse):
+class SVisitCreateResponse(BaseModel):
     remaining_visits: int | None
